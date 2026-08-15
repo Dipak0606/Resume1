@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dipak Sunil Patil - Resume</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #2563eb;
+            --accent-light: #eff6ff;
+            --accent-dark: #1d4ed8;
+            --text-main: #334155;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --tag-bg: #f1f5f9;
+            --tag-text: #475569;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .resume-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        /* Header Styling */
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            padding: 40px 45px;
+            position: relative;
+        }
+
+        .header-content h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .header-content .subtitle {
+            font-size: 1.05rem;
+            color: #93c5fd;
+            font-weight: 500;
+            margin-bottom: 20px;
+            letter-spacing: 0.3px;
+        }
+
+        .contact-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px 25px;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 18px;
+        }
+
+        .contact-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .contact-item i {
+            color: #60a5fa;
+            font-size: 0.95rem;
+        }
+
+        .contact-item:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        /* Main Content */
+        main {
+            padding: 40px 45px;
+        }
+
+        section {
+            margin-bottom: 35px;
+        }
+
+        section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.75px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 6px;
+        }
+
+        .section-title i {
+            color: var(--accent);
+            font-size: 1.05rem;
+        }
+
+        /* Professional Summary */
+        .summary-text {
+            color: var(--text-main);
+            font-size: 0.95rem;
+            text-align: justify;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 14px 20px;
+        }
+
+        .skill-group {
+            background: #fafbfc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+        }
+
+        .skill-group-title {
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .skill-group-title i {
+            color: var(--accent);
+            font-size: 0.8rem;
+        }
+
+        .skill-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .skill-badge {
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 3px 8px;
+            border-radius: 4px;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Experience & Projects */
+        .timeline-item {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 22px;
+            border-left: 2px solid #cbd5e1;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -6px;
+            top: 4px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            border: 2px solid #ffffff;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-bottom: 4px;
+        }
+
+        .item-title {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .item-company {
+            font-weight: 600;
+            color: var(--accent-dark);
+            font-size: 0.92rem;
+        }
+
+        .item-date {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: var(--accent-light);
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+
+        .item-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+
+        .tech-stack-line {
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            background: #f8fafc;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .tech-stack-line span {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .bullet-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .bullet-list li {
+            position: relative;
+            padding-left: 18px;
+            margin-bottom: 6px;
+            font-size: 0.92rem;
+            color: var(--text-main);
+        }
+
+        .bullet-list li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        /* Education & Certifications */
+        .edu-item, .cert-item {
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .edu-item:last-child, .cert-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .edu-degree, .cert-name {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .edu-school, .cert-issuer {
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #f1f5f9;
+            text-align: center;
+            padding: 16px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+        }
+
+        /* Print / PDF Friendly */
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+            .resume-container {
+                box-shadow: none;
+                border: none;
+                max-width: 100%;
+            }
+            header {
+                background: #0f172a !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 650px) {
+            body {
+                padding: 10px;
+            }
+            header {
+                padding: 25px 20px;
+            }
+            main {
+                padding: 25px 20px;
+            }
+            .header-content h1 {
+                font-size: 1.6rem;
+            }
+            .header-content .subtitle {
+                font-size: 0.9rem;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            .item-header {
+                flex-direction: column;
+            }
+            .item-date {
+                margin-top: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="resume-container">
+    <!-- Header Section -->
+    <header>
+        <div class="header-content">
+            <h1>Dipak Sunil Patil</h1>
+            <div class="subtitle">Embedded Systems Engineer | Firmware Developer | Hardware & IoT Specialist</div>
+            <div class="contact-bar">
+                <a href="tel:+919356837689" class="contact-item">
+                    <i class="fa-solid fa-phone"></i> +91 9356837689
+                </a>
+                <a href="mailto:dipakofficial0893@gmail.com" class="contact-item">
+                    <i class="fa-solid fa-envelope"></i> dipakofficial0893@gmail.com
+                </a>
+                <a href="https://linkedin.com/in/dipakpatil06" target="_blank" class="contact-item">
+                    <i class="fa-brands fa-linkedin"></i> linkedin.com/in/dipakpatil06
+                </a>
+                <a href="https://github.com/dipak0606" target="_blank" class="contact-item">
+                    <i class="fa-brands fa-github"></i> github.com/dipak0606
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Professional Summary -->
+        <section>
+            <h2 class="section-title"><i class="fa-solid fa-user-tie"></i> Professional Summary</h2>
+            <p class="summary-text">
+                Detail-oriented Electronics & Telecommunication Engineer with a comprehensive 12-month industrial training certification in Advance Career Track in Embedded Systems from Technoscripts, Pune (July 2025 – July 2026). Proficient in C, C++, and Intermediate Python, with core expertise in hardware-software integration for ARM Cortex (STM32), PIC18F, ESP32, and 8051 microcontrollers. Adept at configuring low-level peripheral drivers and communication protocols including UART, I2C, SPI, and CAN using STM32CubeIDE, Keil uVision, and MPLAB X. Experienced in deploying cloud-connected IoT platforms (Blynk, ThingSpeak) and working with Linux Command Line to engineer robust, real-time automation solutions.
+            </p>
+        </section>
+
+        <!-- Core Technical Skills -->
+        <section>
+            <h2 class="section-title"><i class="fa-solid fa-microchip"></i> Core Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-group">
+                    <div class="skill-group-title"><i class="fa-solid fa-code"></i> Programming Languages</div>
+                    <div class="skill-badges">
+                        <span class="skill-badge">Embedded C (Core & Adv)</span>
+                        <span class="skill-badge">C</span>
+                        <span class="skill-badge">C++</span>
+                        <span class="skill-badge">Python (Intermediate)</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-group-title"><i class="fa-solid fa-memory"></i> Microcontrollers & Architectures</div>
+                    <div class="skill-badges">
+                        <span class="skill-badge">ARM Cortex (STM32)</span>
+                        <span class="skill-badge">PIC18F</span>
+                        <span class="skill-badge">ESP32</span>
+                        <span class="skill-badge">8051</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-group-title"><i class="fa-solid fa-network-wired"></i> Communication Protocols</div>
+                    <div class="skill-badges">
+                        <span class="skill-badge">UART</span>
+                        <span class="skill-badge">I2C</span>
+                        <span class="skill-badge">SPI</span>
+                        <span class="skill-badge">CAN Protocol</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-group-title"><i class="fa-solid fa-laptop-code"></i> Development IDEs & Tools</div>
+                    <div class="skill-badges">
+                        <span class="skill-badge">STM32CubeIDE</span>
+                        <span class="skill-badge">Keil uVision</span>
+                        <span class="skill-badge">MPLAB X</span>
+                        <span class="skill-badge">VS Code</span>
+                        <span class="skill-badge">Arduino IDE</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-group-title"><i class="fa-solid fa-cloud"></i> IoT & Cloud Platforms</div>
+                    <div class="skill-badges">
+                        <span class="skill-badge">ThingSpeak</span>
+                        <span class="skill-badge">Blynk</span>
+                        <span class="skill-badge">MQTT</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-group-title"><i class="fa-solid fa-terminal"></i> Operating Systems & Debugging</div>
+                    <div class="skill-badges">
+                        <span class="skill-badge">Linux CLI</span>
+                        <span class="skill-badge">DSO & Logic Analyzer</span>
+                        <span class="skill-badge">Git & GitHub</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Professional Experience -->
+        <section>
+            <h2 class="section-title"><i class="fa-solid fa-briefcase"></i> Professional Experience & Industrial Training</h2>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="item-header">
+                    <div>
+                        <div class="item-title">Embedded Systems Engineer Trainee</div>
+                        <div class="item-company">Technoscripts Embedded Solutions — Pune, Maharashtra</div>
+                    </div>
+                    <div class="item-date">July 2025 – July 2026</div>
+                </div>
+                <div class="item-subtitle">12-Month Advance Career Track in Embedded Systems</div>
+                <ul class="bullet-list">
+                    <li>Completed an intensive 12-month industrial program specializing in firmware development, hardware-software interfacing, and embedded product design.</li>
+                    <li>Developed and deployed robust firmware solutions using Embedded C and C++ across ARM Cortex (STM32), PIC18F, and ESP32 architectures.</li>
+                    <li>Configured low-level peripheral drivers, GPIO registers, and internal clock trees using STM32CubeIDE, Keil uVision, and MPLAB X.</li>
+                    <li>Successfully implemented hardware wiring and communication stacks for UART, I2C, SPI, and CAN protocols to ensure zero-loss data transfer.</li>
+                    <li>Engineered cloud-connected IoT applications using Blynk and ThingSpeak platforms for real-time automation setups.</li>
+                    <li>Utilized Linux Command Line tools for compilation workflows, file systems, and hardware debugging routines.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Technical Projects -->
+        <section>
+            <h2 class="section-title"><i class="fa-solid fa-diagram-project"></i> Technical Projects</h2>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="item-header">
+                    <div class="item-title">IoT-Based Smart Agriculture Monitoring System</div>
+                </div>
+                <div class="item-subtitle">Automated real-time environmental tracking and precision irrigation system designed to reduce water wastage.</div>
+                <div class="tech-stack-line">
+                    <span>Tech Stack:</span> Arduino, MicroPython, Arduino IDE, ThingSpeak IoT Cloud, Soil Moisture Sensors
+                </div>
+                <ul class="bullet-list">
+                    <li>Programmed an Arduino board using MicroPython inside Arduino IDE to process multi-sensor environmental data.</li>
+                    <li>Configured automated precision irrigation logic based on live soil moisture feedback to automatically control water pumps.</li>
+                    <li>Streamed live telemetry metrics to the ThingSpeak IoT Cloud platform, achieving a 30% reduction in water wastage.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="item-header">
+                    <div class="item-title">Industrial Fault Logger (STM32)</div>
+                </div>
+                <div class="item-subtitle">High-speed hardware diagnostics and system fault monitoring firmware built for critical industrial machinery.</div>
+                <div class="tech-stack-line">
+                    <span>Tech Stack:</span> Embedded C, ARM Cortex (STM32), STM32CubeIDE, UART, I2C, OLED Display, DMA
+                </div>
+                <ul class="bullet-list">
+                    <li>Engineered firmware in Embedded C on ARM Cortex (STM32) using STM32CubeIDE to track voltage and temperature transients.</li>
+                    <li>Utilized high-performance Interrupts and DMA configurations for real-time fault logging with zero lag.</li>
+                    <li>Implemented UART and I2C communication protocols to render real-time fault alerts onto an OLED display interface.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section>
+            <h2 class="section-title"><i class="fa-solid fa-certificate"></i> Certifications & Industrial Training</h2>
+            
+            <div class="cert-item">
+                <div class="item-header">
+                    <div class="cert-name">Advance Career Track in Embedded System (12 Months Program)</div>
+                    <div class="item-date">July 2025 – July 2026</div>
+                </div>
+                <div class="cert-issuer">Technoscripts Embedded Solutions, Pune (ISO 9001:2015 Certified, ID: 14:08:49)</div>
+            </div>
+
+            <div class="cert-item">
+                <div class="item-header">
+                    <div class="cert-name">Emerging Technologies (Intern - Skilled Training)</div>
+   
